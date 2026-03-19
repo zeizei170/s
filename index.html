@@ -1,0 +1,2124 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>树木归校·碳汇赠师</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: "Microsoft Yahei", sans-serif;
+        }
+        
+        /* 页面整体背景 - 可替换此处图片路径 */
+        body {
+            background: url("你的页面背景图片路径.jpg") no-repeat center center fixed;
+            background-size: cover;
+            background-color: #f5f7fa;
+            color: #333;
+            line-height: 1.6;
+        }
+        header {
+            background: linear-gradient(135deg, #2E8B57, #3CB371);
+            color: white;
+            padding: 2rem;
+            text-align: center;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+        }
+        header h1 {
+            font-size: 2.5rem;
+            margin-bottom: 0.5rem;
+        }
+        header p {
+            font-size: 1.1rem;
+            opacity: 0.9;
+        }
+        .tabs {
+            display: flex;
+            flex-wrap: wrap;
+            background: white;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+            position: sticky;
+            top: 0;
+            z-index: 10;
+        }
+        .tab-btn {
+            flex: 1;
+            min-width: 120px;
+            padding: 1rem;
+            border: none;
+            background: white;
+            color: #666;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-weight: bold;
+        }
+        .tab-btn.active {
+            color: #2E8B57;
+            border-bottom: 3px solid #2E8B57;
+        }
+        .tab-content {
+            display: none;
+            padding: 2rem 0;
+        }
+        .tab-content.active {
+            display: block;
+        }
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 1.5rem;
+        }
+        .section-title {
+            font-size: 1.8rem;
+            margin: 2rem 0 1rem;
+            color: #2E8B57;
+            border-left: 5px solid #2E8B57;
+            padding-left: 1rem;
+        }
+        .card-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 1.5rem;
+            margin: 2rem 0;
+        }
+        .card {
+            background: white;
+            padding: 1.8rem;
+            border-radius: 12px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+            text-align: center;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+        .card:hover {
+            transform: translateY(-6px);
+            box-shadow: 0 8px 20px rgba(0,0,0,0.12);
+        }
+        .card h3 {
+            font-size: 1.4rem;
+            margin-bottom: 0.8rem;
+            color: #2E8B57;
+        }
+        .card p {
+            color: #666;
+            font-size: 0.95rem;
+        }
+        .card-badge {
+            display: inline-block;
+            margin-top: 0.8rem;
+            padding: 0.3rem 0.8rem;
+            background: #f0f8f2;
+            color: #2E8B57;
+            border-radius: 20px;
+            font-size: 0.85rem;
+        }
+        .photo-gallery {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 1rem;
+            margin-top: 1.5rem;
+        }
+        .photo-gallery img {
+            width: 100%;
+            height: 160px;
+            object-fit: cover;
+            border-radius: 8px;
+            transition: transform 0.3s ease;
+        }
+        .photo-gallery img:hover {
+            transform: scale(1.05);
+        }
+        .stats-bar {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-around;
+            background: white;
+            padding: 2rem;
+            border-radius: 12px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+            margin: 2rem 0;
+        }
+        .stat-item {
+            text-align: center;
+        }
+        .stat-item h3 {
+            font-size: 2rem;
+            color: #2E8B57;
+            margin-bottom: 0.5rem;
+        }
+        .empty-state {
+            text-align: center;
+            padding: 3rem;
+            color: #666;
+        }
+        .detail-card, .qrcode-card, .share-card, .form-card, .result-card, .cert-preview, .download-actions, .content-card, .activity-stats, .science-card {
+            background: white;
+            padding: 2.5rem;
+            border-radius: 12px;
+            box-shadow: 0 4px 16px rgba(0,0,0,0.1);
+            margin-bottom: 2rem;
+        }
+        .tree-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 1.5rem;
+        }
+        .carbon-badge {
+            padding: 0.5rem 1rem;
+            background: #2E8B57;
+            color: white;
+            border-radius: 20px;
+            font-weight: bold;
+        }
+        .detail-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 1.5rem;
+            margin-bottom: 1.5rem;
+        }
+        .detail-item strong {
+            color: #2E8B57;
+            display: block;
+            margin-bottom: 0.5rem;
+        }
+        .message-card {
+            background: #f0f8f2;
+            padding: 1.5rem;
+            border-radius: 8px;
+            border-left: 4px solid #2E8B57;
+        }
+        .message-card h3 {
+            color: #2E8B57;
+            margin-bottom: 0.8rem;
+        }
+        .qrcode-card, .share-card {
+            text-align: center;
+        }
+        #qrcode {
+            margin: 1rem 0;
+        }
+        .share-btn, .download-btn, .submit-btn {
+            background: linear-gradient(135deg, #2E8B57, #3CB371);
+            color: white;
+            border: none;
+            padding: 1rem 2rem;
+            border-radius: 8px;
+            font-size: 1.1rem;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            margin-top: 1rem;
+        }
+        .share-btn:hover, .download-btn:hover, .submit-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(46, 139, 87, 0.3);
+        }
+        .form-row {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 1.5rem;
+            margin-bottom: 1.5rem;
+        }
+        .form-group {
+            margin-bottom: 1.8rem;
+        }
+        .form-group label {
+            display: block;
+            margin-bottom: 0.6rem;
+            font-weight: bold;
+            color: #333;
+        }
+        .form-group input, .form-group select {
+            width: 100%;
+            padding: 0.9rem 1.2rem;
+            border: 1px solid #ddd;
+            border-radius: 8px;
+            font-size: 1rem;
+            transition: border-color 0.3s ease;
+        }
+        .form-group input:focus, .form-group select:focus {
+            border-color: #2E8B57;
+            outline: none;
+        }
+        .result-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 1.5rem;
+            margin-bottom: 1.5rem;
+        }
+        .result-item {
+            text-align: center;
+        }
+        .result-value {
+            font-size: 2rem;
+            color: #2E8B57;
+            font-weight: bold;
+            margin-top: 0.5rem;
+        }
+        .result-tip {
+            background: #f0f8f2;
+            padding: 1rem;
+            border-radius: 8px;
+            color: #2E8B57;
+        }
+        /* 证书样式 - 移除二维码，调整样式 */
+        .certificate {
+            width: 210mm;
+            max-width: 100%;
+            height: 297mm;
+            max-height: 90vh;
+            overflow: auto;
+            background: url("你的证书背景图片路径.jpg") no-repeat center center;
+            background-size: cover;
+            background: url("你的证书背景图片路径.jpg") no-repeat center center, linear-gradient(to bottom, #004d26 0%, #008040 30%, #e6f7ef 100%);
+            background-size: cover;
+            padding: 30mm;
+            font-family: 'SimSun', 'Microsoft Yahei', serif;
+            position: relative;
+            margin: 0 auto;
+            border: 2px solid #D4AF37;
+            box-shadow: 0 0 0 5px #004d26, 0 4px 20px rgba(0,0,0,0.2);
+            border-radius: 4px;
+        }
+        
+        /* 校徽样式 - 修复版 */
+        .certificate::before {
+            content: '';
+            position: absolute;
+            top: 15mm;
+            left: 15mm;
+            width: 80px;
+            height: 80px;
+            border-radius: 50%;
+            border: 2px solid #D4AF37;
+            z-index: 1;
+            background-image: url("校徽.png");
+            background-color: white;
+            background-size: 70px 70px;
+            background-position: center center;
+            background-repeat: no-repeat;
+        }
+        
+        /* 右上角树木装饰 - 可选替换图片 */
+        .certificate::after {
+            content: '';
+            position: absolute;
+            top: 80mm;
+            right: 60mm;
+            width: 150px;
+            height: 150px;
+            background-image: url("你的树木装饰图片路径.png");
+            background-size: contain;
+            background-repeat: no-repeat;
+            opacity: 0.9;
+            z-index: 1;
+        }
+        
+        /* 证书标题样式 */
+        .certificate h1 {
+            text-align: center;
+            color: white;
+            font-size: 60px;
+            font-weight: bold;
+            margin: 60px 0 20px;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+            letter-spacing: 10px;
+            line-height: 1.5;
+        }
+        
+        .certificate .main-title {
+            text-align: center;
+            color: #004d26;
+            font-size: 48px;
+            font-weight: bold;
+            margin: 80px 0 60px;
+            letter-spacing: 8px;
+            background: transparent;
+            padding: 0;
+            border: none;
+        }
+        
+        .certificate .subtitle {
+            text-align: center;
+            color: #004d26;
+            font-size: 24px;
+            margin: 20px 0 40px;
+            letter-spacing: 4px;
+            font-weight: normal;
+        }
+        
+        .certificate .main-text {
+            font-size: 20px;
+            line-height: 2.5;
+            margin: 30px 0;
+            color: #004d26;
+            background: rgba(255,255,255,0.85);
+            padding: 30px;
+            border-radius: 8px;
+            border: 1px solid #D4AF37;
+        }
+        
+        .certificate .honor {
+            font-size: 24px;
+            font-weight: bold;
+            color: #004d26;
+            text-align: center;
+            margin: 40px 0;
+            background: rgba(255,255,255,0.8);
+            padding: 15px;
+            border-radius: 8px;
+            letter-spacing: 3px;
+        }
+        
+        .certificate .carbon-data {
+            font-size: 18px;
+            text-align: center;
+            color: white;
+            margin: 30px 0;
+            text-shadow: 1px 1px 2px rgba(0,0,0,0.3);
+        }
+        
+        .certificate hr {
+            border: none;
+            border-top: 2px solid #D4AF37;
+            margin: 40px 0;
+            opacity: 0.8;
+        }
+        
+        .certificate .issuer {
+            text-align: center;
+            font-size: 18px;
+            color: white;
+            line-height: 2;
+            text-shadow: 1px 1px 2px rgba(0,0,0,0.3);
+        }
+        
+        .certificate .cert-info {
+            text-align: right;
+            font-size: 16px;
+            margin-top: 50px;
+            color: white;
+            text-shadow: 1px 1px 2px rgba(0,0,0,0.3);
+            position: relative;
+            right: 0;
+            bottom: 0;
+        }
+        
+        /* 移除证书二维码样式 */
+        .certificate .qrcode-area {
+            display: none;
+        }
+        
+        /* 证书变量样式 */
+        .cert-var {
+            text-decoration: underline;
+            text-underline-offset: 6px;
+            font-weight: bold;
+            color: #004d26;
+            padding: 0 8px;
+        }
+        
+        .download-actions {
+            text-align: center;
+        }
+        .action-group {
+            margin-bottom: 1.5rem;
+        }
+        .action-group label {
+            font-weight: bold;
+            margin-right: 0.5rem;
+        }
+        .activity-stats {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-around;
+            margin-top: 1.5rem;
+        }
+        .formula {
+            background: #f0f8f2;
+            padding: 1rem;
+            border-radius: 8px;
+            margin-top: 0.5rem;
+            font-family: monospace;
+        }
+        footer {
+            text-align: center;
+            padding: 2rem;
+            color: #666;
+            font-size: 0.9rem;
+            margin-top: 3rem;
+            background: rgba(255,255,255,0.8);
+            border-radius: 8px;
+        }
+        /* 新增碳中和计算步骤样式 */
+        .process-steps {
+            display: flex;
+            justify-content: space-between;
+            margin: 2rem 0;
+            position: relative;
+        }
+        .process-steps::before {
+            content: '';
+            position: absolute;
+            top: 20px;
+            left: 0;
+            right: 0;
+            height: 2px;
+            background: #ddd;
+            z-index: 1;
+        }
+        .step-item {
+            text-align: center;
+            position: relative;
+            z-index: 2;
+            width: 30%;
+        }
+        .step-circle {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background: #ddd;
+            color: white;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 0.5rem;
+            font-weight: bold;
+        }
+        .step-item.active .step-circle {
+            background: #2E8B57;
+        }
+        .step-title {
+            font-weight: bold;
+            color: #666;
+        }
+        .step-item.active .step-title {
+            color: #2E8B57;
+        }
+        .step-content {
+            display: none;
+            background: white;
+            padding: 2rem;
+            border-radius: 12px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+            margin-bottom: 2rem;
+        }
+        .step-content.active {
+            display: block;
+        }
+        .content-title {
+            color: #2E8B57;
+            margin-bottom: 1.5rem;
+            font-size: 1.5rem;
+        }
+        .subject-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 1.5rem;
+            margin-bottom: 2rem;
+        }
+        .subject-card {
+            border: 2px solid #ddd;
+            border-radius: 8px;
+            padding: 1.5rem;
+            text-align: center;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+        .subject-card.selected {
+            border-color: #2E8B57;
+            background: #f0f8f2;
+        }
+        .subject-card:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+        }
+        .subject-card h3 {
+            color: #333;
+            margin-bottom: 0.8rem;
+        }
+        .carbon-value {
+            font-size: 1.8rem;
+            color: #2E8B57;
+            font-weight: bold;
+            margin: 0.8rem 0;
+        }
+        .action-buttons {
+            display: flex;
+            justify-content: space-between;
+            margin-top: 2rem;
+        }
+        .action-btn {
+            padding: 0.8rem 2rem;
+            border-radius: 8px;
+            font-size: 1rem;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            border: none;
+        }
+        .next-btn {
+            background: #2E8B57;
+            color: white;
+        }
+        .next-btn:disabled {
+            background: #ddd;
+            cursor: not-allowed;
+        }
+        .back-btn {
+            background: #f0f0f0;
+            color: #666;
+        }
+        .tree-select-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 1.5rem;
+            margin-bottom: 2rem;
+        }
+        .tree-card {
+            border: 2px solid #ddd;
+            border-radius: 8px;
+            padding: 1.5rem;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+        .tree-card.selected {
+            border-color: #2E8B57;
+            background: #f0f8f2;
+        }
+        .tree-card:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+        }
+        .tree-card h4 {
+            color: #2E8B57;
+            margin-bottom: 1rem;
+        }
+        .tree-meta {
+            margin-bottom: 0.5rem;
+            color: #666;
+        }
+        .tree-carbon {
+            color: #2E8B57;
+            font-weight: bold;
+        }
+        .result-summary {
+            text-align: center;
+            padding: 2rem;
+            background: #f0f8f2;
+            border-radius: 8px;
+            margin: 2rem 0;
+        }
+        .result-number {
+            font-size: 2.5rem;
+            color: #2E8B57;
+            font-weight: bold;
+            margin: 1rem 0;
+        }
+        
+        /* 响应式适配 */
+        @media (max-width: 768px) {
+            .container {
+                padding: 0 1rem;
+            }
+            header h1 {
+                font-size: 2rem;
+            }
+            .certificate {
+                padding: 15mm;
+            }
+            .certificate h1 {
+                font-size: 40px;
+            }
+            .certificate .main-title {
+                font-size: 36px;
+            }
+        }
+
+        /* 树木管理模块样式（替换后的新样式） */
+        .tree-manager-module {
+            width: 100%;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+            font-family: Arial, sans-serif;
+        }
+        .tree-header {
+            margin-bottom: 20px;
+        }
+        .tree-title {
+            font-size: 24px;
+            font-weight: bold;
+            margin-bottom: 10px;
+        }
+        .tree-tabs {
+            display: flex;
+            gap: 10px;
+        }
+        .tree-tab {
+            padding: 8px 16px;
+            background: #f0f0f0;
+            border-radius: 4px;
+            cursor: pointer;
+        }
+        .tree-tab.tree-active {
+            background: #4CAF50;
+            color: white;
+        }
+        .tree-filter {
+            display: flex;
+            gap: 20px;
+            margin-bottom: 20px;
+            align-items: center;
+            flex-wrap: wrap;
+        }
+        .tree-filter-row {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        .tree-search-row {
+            display: flex;
+            gap: 8px;
+        }
+        #searchInput-tree {
+            padding: 8px;
+            border: 1px solid #ddd;
+            border-radius: 4px;
+        }
+        .tree-search-btn, .tree-add-btn {
+            padding: 8px 16px;
+            background: #4CAF50;
+            color: white;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+        }
+        .tree-add-btn {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            font-size: 24px;
+        }
+        .tree-list {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 20px;
+        }
+        .tree-item {
+            border: 1px solid #ddd;
+            border-radius: 8px;
+            padding: 16px;
+            display: flex;
+            gap: 12px;
+        }
+        .tree-icon {
+            font-size: 32px;
+        }
+        .tree-info {
+            flex: 1;
+        }
+        .tree-carbon-tag {
+            display: inline-block;
+            background: #e8f5e9;
+            color: #2e7d32;
+            padding: 4px 8px;
+            border-radius: 4px;
+            margin: 8px 0;
+        }
+        .tree-actions {
+            display: flex;
+            gap: 8px;
+            margin-top: 8px;
+        }
+        .tree-edit-btn {
+            background: #2196F3;
+            color: white;
+            border: none;
+            padding: 4px 8px;
+            border-radius: 4px;
+            cursor: pointer;
+        }
+        .tree-delete-btn {
+            background: #f44336;
+            color: white;
+            border: none;
+            padding: 4px 8px;
+            border-radius: 4px;
+            cursor: pointer;
+        }
+        .tree-buy-btn {
+            background: #FF9800;
+            color: white;
+            border: none;
+            padding: 4px 8px;
+            border-radius: 4px;
+            cursor: pointer;
+        }
+        .tree-price-info {
+            background: #f0f8f2;
+            border: 1px solid #c8e6c9;
+            border-radius: 6px;
+            padding: 10px 14px;
+            font-size: 0.9rem;
+            line-height: 1.8;
+            color: #333;
+        }
+        .tree-price-info span {
+            color: #e65100;
+            font-weight: bold;
+        }
+        .buy-modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0,0,0,0.5);
+            justify-content: center;
+            align-items: center;
+            z-index: 1000;
+            padding: 1rem;
+        }
+        .buy-modal-content {
+            background: white;
+            padding: 2rem;
+            border-radius: 12px;
+            width: 90%;
+            max-width: 520px;
+            max-height: 90vh;
+            overflow-y: auto;
+            position: relative;
+        }
+        .buy-modal-content h2 {
+            color: #2E8B57;
+            margin-bottom: 1.2rem;
+            text-align: center;
+        }
+        .buy-detail-row {
+            display: flex;
+            justify-content: space-between;
+            padding: 0.5rem 0;
+            border-bottom: 1px solid #f0f0f0;
+        }
+        .buy-detail-row span:first-child {
+            color: #666;
+        }
+        .buy-detail-row span:last-child {
+            font-weight: bold;
+            color: #333;
+        }
+        .buy-section-title {
+            font-size: 1.1rem;
+            font-weight: bold;
+            color: #2E8B57;
+            margin: 1.5rem 0 0.8rem;
+            padding-bottom: 0.4rem;
+            border-bottom: 2px solid #2E8B57;
+        }
+        .buy-bank-info {
+            background: #f9f9f9;
+            border-radius: 8px;
+            padding: 1rem 1.2rem;
+            line-height: 2;
+            font-size: 0.95rem;
+        }
+        .buy-bank-info strong {
+            color: #333;
+        }
+        .buy-remark {
+            background: #fff8e1;
+            border-left: 4px solid #FF9800;
+            padding: 0.8rem 1rem;
+            margin-top: 0.8rem;
+            border-radius: 0 6px 6px 0;
+            font-size: 0.95rem;
+            color: #e65100;
+        }
+        .buy-qr-area {
+            text-align: center;
+            margin-top: 1.2rem;
+        }
+        .buy-qr-area img {
+            width: 180px;
+            height: 180px;
+            border: 1px solid #eee;
+            border-radius: 8px;
+        }
+        .buy-qr-area p {
+            color: #666;
+            margin-top: 0.5rem;
+            font-size: 0.9rem;
+        }
+        .buy-close-btn {
+            display: block;
+            width: 100%;
+            margin-top: 1.5rem;
+            padding: 0.8rem;
+            background: #2E8B57;
+            color: white;
+            border: none;
+            border-radius: 8px;
+            font-size: 1rem;
+            cursor: pointer;
+        }
+        .tree-modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0,0,0,0.5);
+            justify-content: center;
+            align-items: center;
+            z-index: 1000;
+        }
+        .tree-modal-content {
+            background: white;
+            padding: 20px 24px;
+            border-radius: 8px;
+            width: 90%;
+            max-width: 560px;
+            max-height: 85vh;
+            overflow-y: auto;
+            display: flex;
+            flex-direction: column;
+            gap: 6px;
+            position: relative;
+            z-index: 1001;
+        }
+        .tree-modal-content h2 {
+            margin-bottom: 4px;
+        }
+        .tree-modal-content label {
+            font-weight: bold;
+            margin-top: 2px;
+            font-size: 0.9rem;
+        }
+        .tree-modal-content input, .tree-modal-content select, .tree-modal-content textarea {
+            padding: 6px 8px;
+            border: 1px solid #ddd;
+            border-radius: 4px;
+            font-size: 0.9rem;
+        }
+        .tree-form-row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 10px;
+        }
+        .tree-form-row .tree-form-cell label {
+            display: block;
+        }
+        .tree-form-row .tree-form-cell input,
+        .tree-form-row .tree-form-cell select {
+            width: 100%;
+        }
+        .tree-modal-btn {
+            display: flex;
+            gap: 10px;
+            margin-top: 16px;
+        }
+        .tree-cancel-btn {
+            background: #f0f0f0;
+            border: none;
+            padding: 8px 16px;
+            border-radius: 4px;
+            cursor: pointer;
+        }
+        .tree-submit-btn {
+            background: #4CAF50;
+            color: white;
+            border: none;
+            padding: 8px 16px;
+            border-radius: 4px;
+            cursor: pointer;
+        }
+        #msg-tree {
+            color: red;
+            margin-top: 8px;
+        }
+        .tree-empty-state {
+            grid-column: 1 / -1;
+            text-align: center;
+            padding: 40px;
+            color: #666;
+        }
+        .auth-panel {
+            display: flex;
+            justify-content: flex-end;
+            align-items: center;
+            gap: 12px;
+            margin-top: 1rem;
+            flex-wrap: wrap;
+        }
+        .auth-status {
+            background: rgba(255,255,255,0.18);
+            color: white;
+            padding: 0.5rem 1rem;
+            border-radius: 999px;
+            font-size: 0.95rem;
+        }
+        .auth-btn {
+            border: 1px solid rgba(255,255,255,0.4);
+            background: white;
+            color: #2E8B57;
+            border-radius: 999px;
+            padding: 0.6rem 1.2rem;
+            cursor: pointer;
+            font-weight: bold;
+        }
+        .auth-btn.secondary {
+            background: transparent;
+            color: white;
+        }
+        .auth-modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.45);
+            z-index: 30;
+            justify-content: center;
+            align-items: center;
+            padding: 1rem;
+        }
+        .auth-modal-content {
+            width: 100%;
+            max-width: 420px;
+            background: white;
+            border-radius: 16px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.15);
+            padding: 2rem;
+        }
+        .auth-form-title {
+            color: #2E8B57;
+            font-size: 1.5rem;
+            margin-bottom: 1rem;
+            text-align: center;
+        }
+        .auth-switch {
+            text-align: center;
+            margin-top: 1rem;
+            color: #666;
+        }
+        .auth-switch button {
+            background: none;
+            border: none;
+            color: #2E8B57;
+            cursor: pointer;
+            font-weight: bold;
+        }
+        .auth-message {
+            margin-top: 0.8rem;
+            color: #d32f2f;
+            min-height: 24px;
+        }
+        .hidden {
+            display: none !important;
+        }
+        .forest-gate {
+            padding: 2rem 0;
+        }
+        .gate-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+            margin-top: 1.5rem;
+        }
+        .gate-card {
+            background: white;
+            border-radius: 16px;
+            padding: 2.5rem 2rem;
+            text-align: center;
+            cursor: pointer;
+            transition: all 0.35s ease;
+            box-shadow: 0 4px 16px rgba(0,0,0,0.08);
+            border: 2px solid transparent;
+        }
+        .gate-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 12px 32px rgba(46,139,87,0.18);
+            border-color: #2E8B57;
+        }
+        .gate-icon {
+            font-size: 3.5rem;
+            margin-bottom: 1rem;
+        }
+        .gate-card h3 {
+            font-size: 1.5rem;
+            color: #2E8B57;
+            margin-bottom: 0.8rem;
+        }
+        .gate-card p {
+            color: #666;
+            font-size: 0.95rem;
+            line-height: 1.6;
+            margin-bottom: 1rem;
+        }
+    </style>
+</head>
+<body>
+    <!-- 主页面内容 -->
+    <div id="mainContent">
+        <header>
+            <h1>🌳 树木归校·碳汇赠师</h1>
+            <p>上海师范大学碳中和纪念平台 | 种一棵树，谢一份恩</p>
+            <div class="auth-panel">
+                <div class="auth-status" id="authStatus">当前未登录</div>
+                <button class="auth-btn secondary" id="openRegisterBtn" onclick="openAuthModal('register')">注册</button>
+                <button class="auth-btn" id="openLoginBtn" onclick="openAuthModal('login')">登录</button>
+                <button class="auth-btn hidden" id="logoutBtn" onclick="logoutUser()">退出登录</button>
+            </div>
+        </header>
+
+        <div class="tabs">
+            <button class="tab-btn active" onclick="switchTab('home')">首页</button>
+            <button class="tab-btn" onclick="switchTab('forest')">感恩碳汇林</button> <!-- 新增标签 -->
+            <button class="tab-btn" onclick="switchTab('calc')">碳中和核算</button>
+            <button class="tab-btn" onclick="switchTab('cert')">电子证书</button>
+            <button class="tab-btn" onclick="switchTab('review')">活动回顾</button>
+        </div>
+
+        <div class="container">
+            <!-- 首页 -->
+            <div id="home" class="tab-content active">
+                <div class="section-title">核心入口</div>
+                <div class="card-grid">
+                    <div class="card" onclick="switchTab('calc')">
+                        <h3>碳中和核算</h3>
+                        <p>测算在校碳排放与植树需求</p>
+                        <span class="card-badge">一键测算</span>
+                    </div>
+                    <div class="card" onclick="switchTab('cert')">
+                        <h3>电子证书下载</h3>
+                        <p>获取专属碳汇感恩证书</p>
+                        <span class="card-badge">教师节专属</span>
+                    </div>
+                    <div class="card" onclick="switchTab('review')">
+                        <h3>活动回顾&科普</h3>
+                        <p>了解活动详情与碳中和知识</p>
+                        <span class="card-badge">科普专栏</span>
+                    </div>
+                    <div class="card" onclick="switchTab('forest')"> <!-- 新增卡片 -->
+                        <h3>感恩碳汇林</h3>
+                        <p>管理和查看所有捐赠树木信息</p>
+                        <span class="card-badge">树木管理</span>
+                    </div>
+                </div>
+
+                <div class="section-title">活动现场</div>
+                <div class="photo-gallery">
+                    <img src="https://via.placeholder.com/400x300?text=活动现场1" alt="活动现场" loading="lazy">
+                    <img src="https://via.placeholder.com/400x300?text=活动现场2" alt="活动现场" loading="lazy">
+                    <img src="https://via.placeholder.com/400x300?text=活动现场3" alt="活动现场" loading="lazy">
+                    <img src="https://via.placeholder.com/400x300?text=活动现场4" alt="活动现场" loading="lazy">
+                </div>
+
+                <div class="stats-bar">
+                    <div class="stat-item">
+                        <h3>50+</h3>
+                        <p>种植树木</p>
+                    </div>
+                    <div class="stat-item">
+                        <h3>600kg</h3>
+                        <p>年碳汇量</p>
+                    </div>
+                    <div class="stat-item">
+                        <h3>20+</h3>
+                        <p>受赠教师</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 替换后的感恩碳汇林模块 -->
+            <div id="forest" class="tab-content">
+                <!-- 前置选择模块 -->
+                <div id="forestGate" class="forest-gate">
+                    <div class="section-title">选择活动类型</div>
+                    <div class="gate-grid">
+                        <div class="gate-card" onclick="enterForest('graduation')">
+                            <div class="gate-icon">🎓</div>
+                            <h3>毕业季种树</h3>
+                            <p>毕业班同学种下纪念树，为母校留下一片绿荫，以树寄情、感恩成长</p>
+                            <span class="card-badge">点击进入</span>
+                        </div>
+                        <div class="gate-card" onclick="enterForest('teacher')">
+                            <div class="gate-icon">🌷</div>
+                            <h3>教师节种树</h3>
+                            <p>以碳汇之名感谢师恩，为恩师种下一棵感恩树，绿意传递敬意</p>
+                            <span class="card-badge">点击进入</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 树木管理模块（带后端） -->
+                <div class="tree-manager-module" id="forestMain" style="display:none;">
+                    <div class="tree-header">
+                        <div style="display:flex;align-items:center;gap:12px;">
+                            <button class="back-btn action-btn" onclick="backToGate()" style="margin:0;">← 返回</button>
+                            <div class="tree-title" id="forestTitle">🌳 树木归校·碳汇赠师</div>
+                        </div>
+                        <div class="tree-tabs">
+                        </div>
+                    </div>
+
+                    <div class="tree-filter">
+                        <div class="tree-filter-row">
+                            <label>树种：</label>
+                            <select id="treeTypeFilter-tree">
+                                <option value="全部">全部</option>
+                                <option value="香樟">香樟</option>
+                                <option value="广玉兰">广玉兰</option>
+                                <option value="桂花">桂花</option>
+                                <option value="女贞">女贞</option>
+                                <option value="水杉">水杉</option>
+                                <option value="榉树">榉树</option>
+                                <option value="栾树">栾树</option>
+                                <option value="无患子">无患子</option>
+                                <option value="二球悬铃木">二球悬铃木</option>
+                            </select>
+                        </div>
+                        <div class="tree-filter-row">
+                            <label>院系：</label>
+                            <select id="deptFilter-tree">
+                                <option value="全部">全部</option>
+                                <option value="人文学院">人文学院</option>
+                                <option value="教育学院">教育学院</option>
+                                <option value="学前教育学院">学前教育学院</option>
+                                <option value="心理学院">心理学院</option>
+                                <option value="哲学与法政学院">哲学与法政学院</option>
+                                <option value="马克思主义学院">马克思主义学院</option>
+                                <option value="外国语学院">外国语学院</option>
+                                <option value="商学院">商学院</option>
+                                <option value="对外汉语学院">对外汉语学院</option>
+                                <option value="旅游学院">旅游学院</option>
+                                <option value="音乐学院">音乐学院</option>
+                                <option value="美术学院">美术学院</option>
+                                <option value="影视传媒学院">影视传媒学院</option>
+                                <option value="体育学院">体育学院</option>
+                                <option value="数理学院">数理学院</option>
+                                <option value="生命科学学院">生命科学学院</option>
+                                <option value="化学与材料科学学院">化学与材料科学学院</option>
+                                <option value="环境与地理科学学院">环境与地理科学学院</option>
+                                <option value="信息与机电工程学院">信息与机电工程学院</option>
+                                <option value="建筑工程学院">建筑工程学院</option>
+                                <option value="上海退役军人学院">上海退役军人学院</option>
+                                <option value="继续教育学院">继续教育学院</option>
+                            </select>
+                        </div>
+                        <div class="tree-search-row">
+                            <input type="text" id="searchInput-tree" placeholder="搜索教师姓名或班级...">
+                            <button class="tree-search-btn" onclick="filterTrees()">🔍</button>
+                        </div>
+                    </div>
+
+                    <div class="tree-list" id="treeList-tree">
+                    </div>
+
+                    <button class="tree-add-btn" onclick="openModal()">+</button>
+
+                    <div class="tree-modal" id="formModal-tree">
+                        <div class="tree-modal-content">
+                            <h2>🌳 录入树木信息</h2>
+                            <label>树种：</label>
+                            <select id="treeType-tree" onchange="onTreeTypeChange()">
+                                <option value="全部">请选择树种</option>
+                                <option value="香樟">香樟</option>
+                                <option value="广玉兰">广玉兰</option>
+                                <option value="桂花">桂花</option>
+                                <option value="女贞">女贞</option>
+                                <option value="水杉">水杉</option>
+                                <option value="榉树">榉树</option>
+                                <option value="栾树">栾树</option>
+                                <option value="无患子">无患子</option>
+                                <option value="二球悬铃木">二球悬铃木</option>
+                            </select>
+                            <div id="treePriceInfo" class="tree-price-info" style="display:none;"></div>
+
+                            <div class="tree-form-row">
+                                <div class="tree-form-cell">
+                                    <label>院系：</label>
+                                    <select id="department-tree">
+                                        <option value="人文学院">人文学院</option>
+                                        <option value="教育学院">教育学院</option>
+                                        <option value="学前教育学院">学前教育学院</option>
+                                        <option value="心理学院">心理学院</option>
+                                        <option value="哲学与法政学院">哲学与法政学院</option>
+                                        <option value="马克思主义学院">马克思主义学院</option>
+                                        <option value="外国语学院">外国语学院</option>
+                                        <option value="商学院">商学院</option>
+                                        <option value="对外汉语学院">对外汉语学院</option>
+                                        <option value="旅游学院">旅游学院</option>
+                                        <option value="音乐学院">音乐学院</option>
+                                        <option value="美术学院">美术学院</option>
+                                        <option value="影视传媒学院">影视传媒学院</option>
+                                        <option value="体育学院">体育学院</option>
+                                        <option value="数理学院">数理学院</option>
+                                        <option value="生命科学学院">生命科学学院</option>
+                                        <option value="化学与材料科学学院">化学与材料科学学院</option>
+                                        <option value="环境与地理科学学院">环境与地理科学学院</option>
+                                        <option value="信息与机电工程学院">信息与机电工程学院</option>
+                                        <option value="建筑工程学院">建筑工程学院</option>
+                                        <option value="上海退役军人学院">上海退役军人学院</option>
+                                        <option value="继续教育学院">继续教育学院</option>
+                                    </select>
+                                </div>
+                                <div class="tree-form-cell">
+                                    <label>捐赠班级：</label>
+                                    <input type="text" id="className-tree" placeholder="如：2023级计算机1班">
+                                </div>
+                            </div>
+
+                            <div class="tree-form-row">
+                                <div class="tree-form-cell">
+                                    <label>捐赠学生：</label>
+                                    <input type="text" id="studentName-tree" placeholder="如：张三">
+                                </div>
+                                <div class="tree-form-cell">
+                                    <label>赠予教师：</label>
+                                    <input type="text" id="teacher-tree" placeholder="如：张教授">
+                                </div>
+                            </div>
+
+                            <label>种植日期：</label>
+                            <input type="date" id="plantDate-tree" style="max-width:200px;">
+
+                            <label>感谢寄语：</label>
+                            <textarea id="thankMessage-tree" rows="2" placeholder="写下您对老师的感谢与祝福..." style="width:100%;padding:6px 8px;border:1px solid #ddd;border-radius:4px;font-size:0.9rem;resize:vertical;"></textarea>
+
+                            <div class="tree-modal-btn">
+                                <button class="tree-cancel-btn" onclick="closeModal()">取消</button>
+                                <button class="tree-submit-btn" onclick="submitTree()">提交录入</button>
+                            </div>
+                            <p id="msg-tree"></p>
+                        </div>
+                    </div>
+
+                    <div class="buy-modal" id="buyModal">
+                        <div class="buy-modal-content">
+                            <h2>🌳 捐赠详情</h2>
+                            <div id="buyTreeDetail"></div>
+                            <div class="buy-section-title">基金会信息</div>
+                            <div class="buy-bank-info">
+                                <strong>上海师范大学教育发展基金会</strong><br>
+                                账号：03387200040011168<br>
+                                开户银行：中国农业银行上海市徐汇区桂林支行
+                            </div>
+                            <div class="buy-remark">
+                                转账备注格式：<strong>植绿谢师--XX赠送XX</strong><br>
+                                （例：植绿谢师--2023级计算机1班赠送张教授）
+                            </div>
+                            <div class="buy-qr-area">
+                                <img src="code.png" alt="捐赠二维码">
+                                <p>扫码捐赠</p>
+                            </div>
+                            <button class="buy-close-btn" onclick="closeBuyModal()">关闭</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 碳中和核算 -->
+            <div id="calc" class="tab-content">
+                <div class="section-title">碳中和核算工具</div>
+                <div class="feature-detail" id="calc-detail">
+                    <!-- 步骤指示器 -->
+                    <div class="process-steps">
+                        <div class="step-item active" id="step1-indicator">
+                            <div class="step-circle">1</div>
+                            <div class="step-title">选择学科</div>
+                        </div>
+                        <div class="step-item" id="step2-indicator">
+                            <div class="step-circle">2</div>
+                            <div class="step-title">查看碳排放</div>
+                        </div>
+                        <div class="step-item" id="step3-indicator">
+                            <div class="step-circle">3</div>
+                            <div class="step-title">选择树种计算</div>
+                        </div>
+                    </div>
+
+                    <!-- 步骤1：选择学科 -->
+                    <div class="step-content active" id="step1-content">
+                        <h2 class="content-title">第一步：选择你的学科类别</h2>
+                        <div class="subject-grid">
+                            <div class="subject-card" id="arts-card" onclick="selectSubject('arts', 788.825)">
+                                <h3>文科</h3>
+                                <p>年均碳排放基准值</p>
+                                <div class="carbon-value">788.825 kg</div>
+                                <p>CO₂/年</p>
+                            </div>
+                            <div class="subject-card" id="science-card" onclick="selectSubject('science', 1194.965)">
+                                <h3>理科</h3>
+                                <p>年均碳排放基准值</p>
+                                <div class="carbon-value">1194.965 kg</div>
+                                <p>CO₂/年</p>
+                            </div>
+                            <div class="subject-card" id="engineering-card" onclick="selectSubject('engineering', 2611.510)">
+                                <h3>工科</h3>
+                                <p>年均碳排放基准值</p>
+                                <div class="carbon-value">2611.510 kg</div>
+                                <p>CO₂/年</p>
+                            </div>
+                        </div>
+                        <div class="action-buttons">
+                            <button class="action-btn next-btn" id="step1-next" disabled onclick="goToStep(2)">下一步</button>
+                        </div>
+                    </div>
+
+                    <!-- 步骤2：查看碳排放 -->
+                    <div class="step-content" id="step2-content">
+                        <h2 class="content-title">第二步：你的年均碳排放详情</h2>
+                        <div class="result-summary">
+                            <h3 id="subject-name">文科</h3>
+                            <p>你的年均碳排放基准值</p>
+                            <div class="result-number" id="base-carbon">788.825 kg CO₂/年</div>
+                            <p>注：此数值为该学科在校学生年均碳排放基准值，包含教学、生活、通勤等综合碳排放</p>
+                        </div>
+                        <div class="action-buttons">
+                            <button class="action-btn back-btn" id="step2-back" onclick="goToStep(1)">返回</button>
+                            <button class="action-btn next-btn" id="step2-next" onclick="goToStep(3)">下一步</button>
+                        </div>
+                    </div>
+
+                    <!-- 步骤3：选择树种计算 -->
+                    <div class="step-content" id="step3-content">
+                        <h2 class="content-title">第三步：选择树种计算需种植数量</h2>
+                        <div class="tree-select-grid">
+                            <!-- 常绿树 -->
+                            <div class="tree-card" id="camphor-card" onclick="selectTree('camphor', '香樟', [0.45, 0.55], [12.5, 15.2])">
+                                <h4>香樟（常绿树）</h4>
+                                <div class="tree-meta">树苗期：<span class="tree-carbon">0.45~0.55 kgCO₂/株/年</span></div>
+                                <div class="tree-meta">成树期：<span class="tree-carbon">12.5~15.2 kgCO₂/株/年</span></div>
+                            </div>
+                            <div class="tree-card" id="loquat-card" onclick="selectTree('loquat', '广玉兰', [0.35, 0.45], [8.2, 10.5])">
+                                <h4>广玉兰（常绿树）</h4>
+                                <div class="tree-meta">树苗期：<span class="tree-carbon">0.35~0.45 kgCO₂/株/年</span></div>
+                                <div class="tree-meta">成树期：<span class="tree-carbon">8.2~10.5 kgCO₂/株/年</span></div>
+                            </div>
+                            <div class="tree-card" id="osmanthus-card" onclick="selectTree('osmanthus', '桂花', [0.25, 0.35], [3.8, 5.2])">
+                                <h4>桂花（常绿树）</h4>
+                                <div class="tree-meta">树苗期：<span class="tree-carbon">0.25~0.35 kgCO₂/株/年</span></div>
+                                <div class="tree-meta">成树期：<span class="tree-carbon">3.8~5.2 kgCO₂/株/年</span></div>
+                            </div>
+                            <div class="tree-card" id="privet-card" onclick="selectTree('privet', '女贞', [0.3, 0.4], [6.7, 8.3])">
+                                <h4>女贞（常绿树）</h4>
+                                <div class="tree-meta">树苗期：<span class="tree-carbon">0.3~0.4 kgCO₂/株/年</span></div>
+                                <div class="tree-meta">成树期：<span class="tree-carbon">6.7~8.3 kgCO₂/株/年</span></div>
+                            </div>
+                            <!-- 落叶树 -->
+                            <div class="tree-card" id="metasequoia-card" onclick="selectTree('metasequoia', '水杉', [0.6, 0.7], [9.3, 11.7])">
+                                <h4>水杉（落叶树）</h4>
+                                <div class="tree-meta">树苗期：<span class="tree-carbon">0.6~0.7 kgCO₂/株/年</span></div>
+                                <div class="tree-meta">成树期：<span class="tree-carbon">9.3~11.7 kgCO₂/株/年</span></div>
+                            </div>
+                            <div class="tree-card" id="zelkova-card" onclick="selectTree('zelkova', '榉树', [0.35, 0.45], [6.8, 8.5])">
+                                <h4>榉树（落叶树）</h4>
+                                <div class="tree-meta">树苗期：<span class="tree-carbon">0.35~0.45 kgCO₂/株/年</span></div>
+                                <div class="tree-meta">成树期：<span class="tree-carbon">6.8~8.5 kgCO₂/株/年</span></div>
+                            </div>
+                            <div class="tree-card" id="koelreuteria-card" onclick="selectTree('koelreuteria', '栾树', [0.55, 0.65], [10.2, 12.6])">
+                                <h4>栾树（落叶树）</h4>
+                                <div class="tree-meta">树苗期：<span class="tree-carbon">0.55~0.65 kgCO₂/株/年</span></div>
+                                <div class="tree-meta">成树期：<span class="tree-carbon">10.2~12.6 kgCO₂/株/年</span></div>
+                            </div>
+                            <div class="tree-card" id="soapberry-card" onclick="selectTree('soapberry', '无患子', [0.4, 0.5], [7.5, 9.2])">
+                                <h4>无患子（落叶树）</h4>
+                                <div class="tree-meta">树苗期：<span class="tree-carbon">0.4~0.5 kgCO₂/株/年</span></div>
+                                <div class="tree-meta">成树期：<span class="tree-carbon">7.5~9.2 kgCO₂/株/年</span></div>
+                            </div>
+                            <div class="tree-card" id="platanus-card" onclick="selectTree('platanus', '二球悬铃木', [0.5, 0.6], [8.1, 9.8])">
+                                <h4>二球悬铃木（落叶树）</h4>
+                                <div class="tree-meta">树苗期：<span class="tree-carbon">0.5~0.6 kgCO₂/株/年</span></div>
+                                <div class="tree-meta">成树期：<span class="tree-carbon">8.1~9.8 kgCO₂/株/年</span></div>
+                            </div>
+                        </div>
+                        
+                        <!-- 树龄选择 -->
+                        <div style="margin: 1.5rem 0; text-align: center;">
+                            <label style="font-weight: bold; margin-right: 1rem;">选择树龄阶段：</label>
+                            <select id="tree-age" style="padding: 0.5rem 1rem; border-radius: 6px; border: 1px solid #ddd;" onchange="calculateTreesNeeded()">
+                                <option value="sapling">树苗期（前4年）</option>
+                                <option value="mature">成树期（胸径10-15cm）</option>
+                            </select>
+                        </div>
+
+                        <!-- 计算结果 -->
+                        <div class="result-summary" id="tree-result" style="display: none;">
+                            <h3>碳中和计算结果</h3>
+                            <p>为抵消你的年均碳排放，需要种植</p>
+                            <div class="result-number" id="trees-needed">0 ~ 0 棵</div>
+                            <p id="tree-type-text">香樟树（成树期）</p>
+                            <p style="margin-top: 1rem; color: #666;">注：数值范围基于所选树种碳汇能力的波动区间计算</p>
+                        </div>
+
+                        <div class="action-buttons">
+                            <button class="action-btn back-btn" id="step3-back" onclick="goToStep(2)">返回</button>
+                            <button class="action-btn next-btn" id="calc-btn" disabled onclick="calculateTreesNeeded()">计算需种植数量</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 电子证书 -->
+            <div id="cert" class="tab-content">
+                <div class="cert-preview">
+                    <!-- 全新证书样式 - 移除二维码 -->
+                    <div class="certificate">
+                        <h1>植绿谢师 · 碳汇献礼</h1>
+                        <div class="main-title">校园碳汇感恩证书</div>
+                        <div class="subtitle">感谢您为校园碳汇贡献的力量</div>
+                        <div class="subtitle">2024年9月10日</div>
+                        
+                        <p class="main-text">致：<span id="certStudent" class="cert-var">2023级计算机1班</span> 同学<br>谨向您致敬的 <span id="certTeacher" class="cert-var">张教授</span> 老师</p>
+                        <p class="main-text">您于 <span id="certPlantDate" class="cert-var">2024</span>年<span class="cert-var">03</span>月<span class="cert-var">12</span>日 在上海师范大学纪念林种下<br><span id="certTreeType" class="cert-var">香樟树</span> 一棵，累计贡献碳汇量 <span id="certCarbon" class="cert-var">12.5</span> kgCO₂，<br>以绿意感恩师恩，用行动践行校园碳中和理念。</p>
+                        
+                        <p class="honor">特授予您「校园碳汇点灯人」荣誉称号，以资鼓励！</p>
+                        
+                        <p class="carbon-data">预计年固碳量：<span id="certYearCarbon" class="cert-var">12.5</span> kgCO₂  |  预计生长年限：<span id="certGrowthYear" class="cert-var">50</span> 年</p>
+                        
+                        <hr>
+                        
+                        <p class="issuer">上海师范大学工会<br>上海师范大学后勤处<br>上海师范大学环境与地理科学学院</p>
+                        
+                        <p class="cert-info">证书编号：SUES-Carbon-<span id="certNumber" class="cert-var">20240312001</span><br>颁发日期：<span id="certDate" class="cert-var">2024</span>年<span id="certMonth" class="cert-var">09</span>月<span id="certDay" class="cert-var">10</span>日</p>
+                    </div>
+                </div>
+
+                <div class="download-actions">
+                    <div class="action-group">
+                        <label>选择树木：</label>
+                        <select id="treeSelect" onchange="updateCertificate()">
+                            <!-- 动态生成选项 -->
+                        </select>
+                    </div>
+                    <button class="download-btn" onclick="downloadCertificate()"> 一键下载PDF证书</button>
+                    <button class="share-btn" onclick="shareCertificate()"> 分享证书</button>
+                </div>
+            </div>
+
+            <!-- 活动回顾 -->
+            <div id="review" class="tab-content">
+                <div class="section-title">活动回顾</div>
+                <div class="content-card">
+                    <h2>“树木归校·碳汇赠师”活动圆满落幕</h2>
+                    <p>2025年4月22日，上海师范大学成功举办“树木归校·碳汇赠师”植树活动。全校20个院系共种植树木50余棵，累计碳汇量达600kg/年，为20位教师送上了专属碳汇感恩礼。</p>
+                    <div class="photo-gallery">
+                        <img src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///ywAAAAAAQABAAACAUwAOw==" alt="活动回顾" loading="lazy">
+                        <img src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///ywAAAAAAQABAAACAUwAOw==" alt="活动回顾" loading="lazy">
+                        <img src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///ywAAAAAAQABAAACAUwAOw==" alt="活动回顾" loading="lazy">
+                    </div>
+                    <div class="activity-stats">
+                        <div class="stat-item">
+                            <h3>50+</h3>
+                            <p>种植树木</p>
+                        </div>
+                        <div class="stat-item">
+                            <h3>20+</h3>
+                            <p>受赠教师</p>
+                        </div>
+                        <div class="stat-item">
+                            <h3>600kg</h3>
+                            <p>年碳汇量</p>
+                        </div>
+                        <div class="stat-item">
+                            <h3>200+</h3>
+                            <p>参与学生</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="section-title">碳中和科普</div>
+                <div class="content-card">
+                    <h2>什么是碳中和？</h2>
+                    <p>碳中和是指通过植树造林、节能减排等方式，抵消自身产生的二氧化碳排放量，实现“零排放”。</p>
+                    <div class="science-card">
+                        <h3>碳汇计算逻辑</h3>
+                        <p>本平台碳汇量计算基于以下公式：</p>
+                        <div class="formula">
+                            <p>年碳汇量 = 单棵树年碳汇量 × 树木数量</p>
+                            <p>需种植树木数 = 年碳排放量 ÷ 单棵树年碳汇量</p>
+                        </div>
+                    </div>
+                    <div class="science-card">
+                        <h3>CGCI指数是什么？</h3>
+                        <p>CGCI（Carbon Green Contribution Index）是校园绿色贡献指数，用于衡量个人或集体对校园碳中和的贡献程度。</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <footer>
+            &copy; 2025 上海师范大学 | 树木归校·碳汇赠师项目组 | 数据更新至 2025-04-22
+        </footer>
+    </div>
+
+    <div class="auth-modal" id="authModal">
+        <div class="auth-modal-content">
+            <div class="auth-form-title" id="authModalTitle">用户登录</div>
+            <div class="form-group">
+                <label for="authUsername">用户名</label>
+                <input type="text" id="authUsername" placeholder="请输入用户名">
+            </div>
+            <div class="form-group">
+                <label for="authPassword">密码</label>
+                <input type="password" id="authPassword" placeholder="请输入密码">
+            </div>
+            <button class="submit-btn" id="authSubmitBtn" onclick="submitAuth()">登录</button>
+            <button class="tree-cancel-btn" style="width:100%;margin-top:0.8rem;" onclick="closeAuthModal()">取消</button>
+            <div class="auth-message" id="authMessage"></div>
+            <div class="auth-switch">
+                <span id="authSwitchText">还没有账号？</span>
+                <button id="authSwitchBtn" onclick="toggleAuthMode()">去注册</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/qrcode@1.5.1/build/qrcode.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/html2canvas@1.4.1/dist/html2canvas.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/jspdf@2.5.1/dist/jspdf.umd.min.js"></script>
+    <script>
+        const authBaseURL = "http://127.0.0.1:5001";
+        const treeBaseURL = "http://127.0.0.1:5001";
+        let authMode = 'login';
+        let currentUser = '';
+        let certificateTrees = [];
+        let treeAllTrees = [];
+        let treeCurrentEditId = null;
+        const treePriceData = {
+            '香樟': { sapling: '100-300元/株', mature: '400-600元/株' },
+            '广玉兰': { sapling: '约100元/株', mature: '700-1200元/株' },
+            '桂花': { sapling: '90元/株', mature: '260元/株' },
+            '女贞': { sapling: '80-150元/株', mature: '280-450元/株' },
+            '水杉': { sapling: '80-150元/株', mature: '170-220元/株' },
+            '榉树': { sapling: '约120元/株', mature: '约850元/株' },
+            '栾树': { sapling: '90元/株', mature: '260元/株' },
+            '无患子': { sapling: '80-100元/株', mature: '450元/株' },
+            '二球悬铃木': { sapling: '约200元/株', mature: '250-400元/株' }
+        };
+
+        function onTreeTypeChange() {
+            const type = document.getElementById('treeType-tree').value;
+            const infoDiv = document.getElementById('treePriceInfo');
+            const price = treePriceData[type];
+            if (price) {
+                infoDiv.innerHTML = `树苗期（胸径7cm）：<span>${price.sapling}</span><br>成树期（胸径10-15cm）：<span>${price.mature}</span>`;
+                infoDiv.style.display = 'block';
+            } else {
+                infoDiv.style.display = 'none';
+            }
+        }
+
+        let selectedSubject = null;
+        let subjectCarbon = 0;
+        let selectedTree = null;
+        let currentForestType = null;
+
+        function getToken() { return localStorage.getItem('tree_app_token') || ''; }
+        function setToken(t) { localStorage.setItem('tree_app_token', t); }
+        function clearToken() { localStorage.removeItem('tree_app_token'); }
+
+        window.onload = async function() {
+            await refreshCurrentUser();
+            loadTrees();
+        };
+
+        function initCertificateSelect() {
+            const treeSelect = document.getElementById('treeSelect');
+            treeSelect.innerHTML = '';
+            if (certificateTrees.length === 0) {
+                const option = document.createElement('option');
+                option.value = '';
+                option.textContent = '暂无可用树木记录';
+                treeSelect.appendChild(option);
+                updateCertificate();
+                return;
+            }
+            certificateTrees.forEach(tree => {
+                const option = document.createElement('option');
+                option.value = tree.id;
+                option.textContent = `${tree.tree_type} - ${tree.teacher}`;
+                treeSelect.appendChild(option);
+            });
+            treeSelect.value = certificateTrees[0].id;
+            updateCertificate();
+        }
+
+        function openAuthModal(mode) {
+            authMode = mode;
+            document.getElementById('authModal').style.display = 'flex';
+            document.getElementById('authUsername').value = '';
+            document.getElementById('authPassword').value = '';
+            document.getElementById('authMessage').innerText = '';
+            renderAuthMode();
+        }
+
+        function closeAuthModal() {
+            document.getElementById('authModal').style.display = 'none';
+        }
+
+        function toggleAuthMode() {
+            authMode = authMode === 'login' ? 'register' : 'login';
+            renderAuthMode();
+        }
+
+        function renderAuthMode() {
+            document.getElementById('authModalTitle').innerText = authMode === 'login' ? '用户登录' : '用户注册';
+            document.getElementById('authSubmitBtn').innerText = authMode === 'login' ? '登录' : '注册';
+            document.getElementById('authSwitchText').innerText = authMode === 'login' ? '还没有账号？' : '已有账号？';
+            document.getElementById('authSwitchBtn').innerText = authMode === 'login' ? '去注册' : '去登录';
+        }
+
+        function syncAuthUI() {
+            const loggedIn = !!currentUser;
+            document.getElementById('authStatus').innerText = loggedIn ? `当前登录：${currentUser}` : '当前未登录';
+            document.getElementById('openLoginBtn').classList.toggle('hidden', loggedIn);
+            document.getElementById('openRegisterBtn').classList.toggle('hidden', loggedIn);
+            document.getElementById('logoutBtn').classList.toggle('hidden', !loggedIn);
+        }
+
+        async function refreshCurrentUser() {
+            const token = getToken();
+            if (!token) {
+                currentUser = '';
+                syncAuthUI();
+                return;
+            }
+            try {
+                const response = await fetch(`${authBaseURL}/api/current_user`, {
+                    method: 'GET',
+                    headers: { 'Authorization': 'Bearer ' + token }
+                });
+                const result = await response.json();
+                currentUser = result.username || '';
+                if (!currentUser) clearToken();
+            } catch (error) {
+                currentUser = '';
+            }
+            syncAuthUI();
+        }
+
+        async function submitAuth() {
+            const username = document.getElementById('authUsername').value.trim();
+            const password = document.getElementById('authPassword').value.trim();
+            const authMessage = document.getElementById('authMessage');
+            if (!username || !password) {
+                authMessage.innerText = '请输入用户名和密码';
+                return;
+            }
+            try {
+                const response = await fetch(`${authBaseURL}/api/${authMode}`, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ username, password })
+                });
+                const result = await response.json();
+                authMessage.innerText = result.msg || '操作失败';
+                if (result.success) {
+                    setToken(result.token);
+                    currentUser = result.username;
+                    syncAuthUI();
+                    setTimeout(() => closeAuthModal(), 500);
+                }
+            } catch (error) {
+                authMessage.innerText = '请求失败，请检查登录服务是否启动';
+            }
+        }
+
+        async function logoutUser() {
+            const token = getToken();
+            try {
+                await fetch(`${authBaseURL}/api/logout`, {
+                    method: 'POST',
+                    headers: { 'Authorization': 'Bearer ' + token }
+                });
+            } catch (error) {
+            }
+            clearToken();
+            currentUser = '';
+            syncAuthUI();
+        }
+
+        function ensureLoggedIn() {
+            if (currentUser) return true;
+            openAuthModal('login');
+            document.getElementById('authMessage').innerText = '请先登录后再进行录入、编辑或删除';
+            return false;
+        }
+
+        function switchTab(tabId) {
+            const tabContents = document.querySelectorAll('.tab-content');
+            tabContents.forEach(content => content.classList.remove('active'));
+            const tabBtns = document.querySelectorAll('.tab-btn');
+            tabBtns.forEach(btn => btn.classList.remove('active'));
+            document.getElementById(tabId).classList.add('active');
+            const clickedButton = Array.from(tabBtns).find(btn => btn.getAttribute('onclick') === `switchTab('${tabId}')`);
+            if (clickedButton) clickedButton.classList.add('active');
+        }
+
+        function selectSubject(subject, carbon) {
+            const subjectCards = document.querySelectorAll('.subject-card');
+            subjectCards.forEach(card => card.classList.remove('selected'));
+            document.getElementById(`${subject}-card`).classList.add('selected');
+            selectedSubject = subject;
+            subjectCarbon = carbon;
+            document.getElementById('subject-name').textContent = { 'arts': '文科', 'science': '理科', 'engineering': '工科' }[subject];
+            document.getElementById('base-carbon').textContent = `${carbon} kg CO₂/年`;
+            document.getElementById('step1-next').disabled = false;
+        }
+
+        function goToStep(step) {
+            const stepContents = document.querySelectorAll('.step-content');
+            stepContents.forEach(content => content.classList.remove('active'));
+            const stepIndicators = document.querySelectorAll('.step-item');
+            stepIndicators.forEach(indicator => indicator.classList.remove('active'));
+            document.getElementById(`step${step}-content`).classList.add('active');
+            document.getElementById(`step${step}-indicator`).classList.add('active');
+        }
+
+        function selectTree(id, name, saplingCarbon, matureCarbon) {
+            const treeCards = document.querySelectorAll('.tree-card');
+            treeCards.forEach(card => card.classList.remove('selected'));
+            document.getElementById(`${id}-card`).classList.add('selected');
+            selectedTree = { id, name, saplingCarbon, matureCarbon };
+            document.getElementById('tree-type-text').textContent = `${name}（成树期）`;
+            document.getElementById('calc-btn').disabled = false;
+            calculateTreesNeeded();
+        }
+
+        function calculateTreesNeeded() {
+            if (!selectedTree || !selectedSubject) return;
+            const treeAge = document.getElementById('tree-age').value;
+            const carbonRange = treeAge === 'sapling' ? selectedTree.saplingCarbon : selectedTree.matureCarbon;
+            const minTrees = Math.ceil(subjectCarbon / carbonRange[1]);
+            const maxTrees = Math.ceil(subjectCarbon / carbonRange[0]);
+            document.getElementById('trees-needed').textContent = `${minTrees} ~ ${maxTrees} 棵`;
+            document.getElementById('tree-type-text').textContent = `${selectedTree.name}（${treeAge === 'sapling' ? '树苗期' : '成树期'}）`;
+            document.getElementById('tree-result').style.display = 'block';
+        }
+
+        function updateCertificate() {
+            if (certificateTrees.length === 0) {
+                document.getElementById('certStudent').textContent = '暂无数据';
+                document.getElementById('certTeacher').textContent = '暂无数据';
+                document.getElementById('certTreeType').textContent = '暂无数据';
+                document.getElementById('certCarbon').textContent = '0';
+                document.getElementById('certYearCarbon').textContent = '0';
+                document.getElementById('certPlantDate').textContent = '----';
+                document.getElementById('certNumber').textContent = '000000000';
+                document.getElementById('certGrowthYear').textContent = '50';
+                return;
+            }
+            const treeId = document.getElementById('treeSelect').value;
+            const tree = certificateTrees.find(t => t.id == treeId) || certificateTrees[0];
+            document.getElementById('certStudent').textContent = tree.class_name;
+            document.getElementById('certTeacher').textContent = tree.teacher;
+            document.getElementById('certTreeType').textContent = tree.tree_type;
+            document.getElementById('certCarbon').textContent = String(tree.carbon || '0');
+            document.getElementById('certYearCarbon').textContent = String(tree.carbon || '0');
+            const dateParts = tree.plant_date.split('-');
+            document.getElementById('certPlantDate').textContent = dateParts[0];
+            document.querySelectorAll('.certificate .subtitle')[1].textContent = `${dateParts[0]}年${dateParts[1]}月${dateParts[2]}日`;
+            document.getElementById('certNumber').textContent = `${dateParts[0]}${dateParts[1]}${dateParts[2]}${String(treeId).padStart(3, '0')}`;
+            const now = new Date();
+            document.getElementById('certDate').textContent = now.getFullYear();
+            document.getElementById('certMonth').textContent = (now.getMonth() + 1).toString().padStart(2, '0');
+            document.getElementById('certDay').textContent = now.getDate().toString().padStart(2, '0');
+            document.getElementById('certGrowthYear').textContent = '50';
+        }
+
+        async function downloadCertificate() {
+            const certificate = document.querySelector('.certificate');
+            if (!certificate) {
+                alert('未找到证书区域');
+                return;
+            }
+            const selectedOption = document.getElementById('treeSelect');
+            const fileName = `校园碳汇感恩证书-${selectedOption && selectedOption.selectedOptions[0] ? selectedOption.selectedOptions[0].textContent.replace(/\s+/g, '-') : '证书'}.pdf`;
+            if (window.html2canvas && window.jspdf && window.jspdf.jsPDF) {
+                try {
+                    // 临时移除高度限制和滚动，确保完整截取
+                    const originalMaxHeight = certificate.style.maxHeight;
+                    const originalOverflow = certificate.style.overflow;
+                    const originalHeight = certificate.style.height;
+                    certificate.style.maxHeight = 'none';
+                    certificate.style.overflow = 'visible';
+                    certificate.style.height = 'auto';
+                    certificate.scrollTop = 0;
+                    
+                    await new Promise(r => setTimeout(r, 100));
+                    
+                    const canvas = await window.html2canvas(certificate, {
+                        scale: 2,
+                        useCORS: true,
+                        backgroundColor: null,
+                        scrollX: 0,
+                        scrollY: 0
+                    });
+                    
+                    // 恢复原样式
+                    certificate.style.maxHeight = originalMaxHeight;
+                    certificate.style.overflow = originalOverflow;
+                    certificate.style.height = originalHeight;
+                    const imageData = canvas.toDataURL('image/png');
+                    const pdf = new window.jspdf.jsPDF('landscape', 'mm', 'a4');
+                    const pageWidth = pdf.internal.pageSize.getWidth();
+                    const pageHeight = pdf.internal.pageSize.getHeight();
+                    const imgWidth = pageWidth - 20;
+                    const imgHeight = canvas.height * imgWidth / canvas.width;
+                    // 如果图片太高则缩放适应页面
+                    let finalWidth = imgWidth;
+                    let finalHeight = imgHeight;
+                    if (imgHeight > pageHeight - 20) {
+                        finalHeight = pageHeight - 20;
+                        finalWidth = canvas.width * finalHeight / canvas.height;
+                    }
+                    const x = (pageWidth - finalWidth) / 2;
+                    const y = (pageHeight - finalHeight) / 2;
+                    pdf.addImage(imageData, 'PNG', x, y, finalWidth, finalHeight);
+                    pdf.save(fileName);
+                    return;
+                } catch (error) {
+                    console.error('PDF生成失败:', error);
+                }
+            }
+            const printWindow = window.open('', '_blank');
+            if (!printWindow) {
+                alert('浏览器拦截了下载窗口，请允许弹窗后重试');
+                return;
+            }
+            const styles = Array.from(document.querySelectorAll('style, link[rel="stylesheet"]')).map(node => node.outerHTML).join('');
+            printWindow.document.open();
+            printWindow.document.write('<!DOCTYPE html><html lang="zh-CN"><head><meta charset="UTF-8"><title>' + fileName + '<\/title>' + styles + '<style>body{margin:0;padding:24px;background:#fff;display:flex;justify-content:center;align-items:flex-start}.download-actions,header,footer,.nav,.nav-list,.tab-buttons{display:none!important}@page{size:A4 landscape;margin:10mm}.certificate{margin:0 auto!important;box-shadow:none!important}<\/style><\/head><body>' + certificate.outerHTML + '<\/body><\/html>');
+            printWindow.document.close();
+            printWindow.focus();
+            setTimeout(() => printWindow.print(), 500);
+        }
+
+        function shareCertificate() {
+            alert('证书分享功能已触发，可集成分享到微信/朋友圈等功能');
+        }
+
+        async function loadTrees() {
+            try {
+                let res = await fetch(treeBaseURL + "/api/trees");
+                let result = await res.json();
+                treeAllTrees = result.data || [];
+                certificateTrees = [...treeAllTrees];
+                if (currentForestType) {
+                    filterTrees();
+                } else {
+                    renderTreeList(treeAllTrees);
+                }
+                initCertificateSelect();
+                updateHomeStats();
+            } catch (e) {
+                document.getElementById('treeList-tree').innerHTML = '<div class="tree-empty-state"><p>加载失败，请检查后端服务</p></div>';
+                console.error("加载数据失败：", e);
+            }
+        }
+
+        function enterForest(type) {
+            currentForestType = type;
+            document.getElementById('forestGate').style.display = 'none';
+            document.getElementById('forestMain').style.display = 'block';
+            document.getElementById('forestTitle').textContent = type === 'graduation' ? '🎓 毕业季种树' : '🌷 教师节种树';
+            filterTrees();
+        }
+
+        function backToGate() {
+            currentForestType = null;
+            document.getElementById('forestGate').style.display = 'block';
+            document.getElementById('forestMain').style.display = 'none';
+            updateGateBadges();
+        }
+
+        function updateHomeStats() {
+            const statNumbers = document.querySelectorAll('.stats-bar .stat-item h3');
+            if (statNumbers.length < 3) return;
+            const totalTrees = treeAllTrees.length;
+            const totalCarbon = treeAllTrees.reduce((sum, tree) => sum + Number(tree.carbon || 0), 0);
+            const teacherCount = new Set(treeAllTrees.map(tree => tree.teacher).filter(Boolean)).size;
+            statNumbers[0].textContent = `${totalTrees}`;
+            statNumbers[1].textContent = `${totalCarbon.toFixed(1)}kg`;
+            statNumbers[2].textContent = `${teacherCount}`;
+        }
+
+        function renderTreeList(trees) {
+            let list = document.getElementById('treeList-tree');
+            list.innerHTML = '';
+            if (trees.length === 0) {
+                list.innerHTML = '<div class="tree-empty-state"><h3>暂无树木记录</h3><p>点击右下角 + 号录入第一条数据</p></div>';
+                return;
+            }
+            trees.forEach(tree => {
+                let item = document.createElement('div');
+                item.className = 'tree-item';
+                item.innerHTML = `
+                    <div class="tree-icon">🌳</div>
+                    <div class="tree-info">
+                        <h3>${tree.tree_type}</h3>
+                        <div>捐赠班级：${tree.class_name}</div>
+                        ${tree.student_name ? `<div>捐赠学生：${tree.student_name}</div>` : ''}
+                        <div>赠予教师：${tree.teacher}</div>
+                        <div>种植日期：${tree.plant_date}</div>
+                        <div class="tree-carbon-tag">${tree.carbon || '0'}kg/年</div>
+                        ${tree.thank_message ? `<div style="margin-top:6px;padding:6px 10px;background:#fff8e1;border-radius:4px;font-size:0.9rem;color:#666;font-style:italic;">"${tree.thank_message}"</div>` : ''}
+                        <div class="tree-actions">
+                            <button class="tree-buy-btn" onclick="openBuyModal('${tree.id}')">购买</button>
+                            <button class="tree-edit-btn" onclick="editTree('${tree.id}')">编辑</button>
+                            <button class="tree-delete-btn" onclick="deleteTree('${tree.id}')">删除</button>
+                        </div>
+                    </div>
+                `;
+                list.appendChild(item);
+            });
+        }
+
+        function filterTrees() {
+            let treeType = document.getElementById('treeTypeFilter-tree').value;
+            let dept = document.getElementById('deptFilter-tree').value;
+            let search = document.getElementById('searchInput-tree').value.toLowerCase();
+            let filtered = treeAllTrees.filter(tree => {
+                let matchTree = treeType === '全部' || tree.tree_type === treeType;
+                let matchDept = dept === '全部' || tree.department === dept;
+                let matchSearch = search === '' || (tree.class_name && tree.class_name.toLowerCase().includes(search)) || (tree.teacher && tree.teacher.toLowerCase().includes(search));
+                return matchTree && matchDept && matchSearch;
+            });
+            renderTreeList(filtered);
+        }
+
+        function openBuyModal(id) {
+            let tree = treeAllTrees.find(t => t.id === id);
+            if (!tree) return;
+            document.getElementById('buyTreeDetail').innerHTML = `
+                <div class="buy-detail-row"><span>树种</span><span>${tree.tree_type}</span></div>
+                <div class="buy-detail-row"><span>捐赠班级</span><span>${tree.class_name}</span></div>
+                <div class="buy-detail-row"><span>赠予教师</span><span>${tree.teacher}</span></div>
+                <div class="buy-detail-row"><span>种植日期</span><span>${tree.plant_date}</span></div>
+                <div class="buy-detail-row"><span>年碳汇量</span><span>${tree.carbon || '0'} kg/年</span></div>
+            `;
+            document.getElementById('buyModal').style.display = 'flex';
+        }
+
+        function closeBuyModal() {
+            document.getElementById('buyModal').style.display = 'none';
+        }
+
+        function openModal() {
+            if (!ensureLoggedIn()) return;
+            document.getElementById('formModal-tree').style.display = 'flex';
+        }
+
+        function closeModal() {
+            document.getElementById('formModal-tree').style.display = 'none';
+            document.getElementById('msg-tree').innerText = '';
+            treeCurrentEditId = null;
+            document.querySelector('.tree-modal-content h2').innerText = '🌳 录入树木信息';
+            document.querySelector('.tree-submit-btn').innerText = '提交录入';
+            document.getElementById('treeType-tree').value = '全部';
+            document.getElementById('treePriceInfo').style.display = 'none';
+            document.getElementById('department-tree').value = '人文学院';
+            document.getElementById('className-tree').value = '';
+            document.getElementById('studentName-tree').value = '';
+            document.getElementById('teacher-tree').value = '';
+            document.getElementById('plantDate-tree').value = '';
+            document.getElementById('thankMessage-tree').value = '';
+        }
+
+        async function deleteTree(id) {
+            if (!ensureLoggedIn()) return;
+            if (!confirm('确定要删除这条记录吗？')) return;
+            try {
+                let res = await fetch(`${treeBaseURL}/api/delete_tree/${id}`, {
+                    method: 'DELETE',
+                    headers: { 'Content-Type': 'application/json' }
+                });
+                let data = await res.json();
+                alert(data.msg);
+                loadTrees();
+            } catch (e) {
+                alert('删除失败：' + e.message);
+                console.error('删除出错：', e);
+            }
+        }
+
+        function editTree(id) {
+            if (!ensureLoggedIn()) return;
+            treeCurrentEditId = id;
+            let tree = treeAllTrees.find(t => t.id === id);
+            if (!tree) {
+                alert('未找到该记录！');
+                return;
+            }
+            document.getElementById('treeType-tree').value = tree.tree_type;
+            onTreeTypeChange();
+            document.getElementById('department-tree').value = tree.department;
+            document.getElementById('className-tree').value = tree.class_name;
+            document.getElementById('studentName-tree').value = tree.student_name || '';
+            document.getElementById('teacher-tree').value = tree.teacher;
+            document.getElementById('plantDate-tree').value = tree.plant_date;
+            document.getElementById('thankMessage-tree').value = tree.thank_message || '';
+            document.querySelector('.tree-modal-content h2').innerText = '🌳 编辑树木信息';
+            document.querySelector('.tree-submit-btn').innerText = '保存修改';
+            openModal();
+        }
+
+        async function submitTree() {
+            let treeType = document.getElementById('treeType-tree').value;
+            let department = document.getElementById('department-tree').value;
+            let className = document.getElementById('className-tree').value;
+            let studentName = document.getElementById('studentName-tree').value;
+            let teacher = document.getElementById('teacher-tree').value;
+            let plantDate = document.getElementById('plantDate-tree').value;
+            let thankMessage = document.getElementById('thankMessage-tree').value;
+            let msgBox = document.getElementById('msg-tree');
+            if (!className || !teacher || !plantDate || treeType === '全部') {
+                msgBox.innerText = "请完善所有信息，且不能选择'全部'树种！";
+                return;
+            }
+            let payload = {
+                tree_type: treeType,
+                department: department,
+                class_name: className,
+                student_name: studentName,
+                teacher: teacher,
+                plant_date: plantDate,
+                thank_message: thankMessage
+            };
+            try {
+                let url = treeBaseURL + '/api/add_tree';
+                let method = 'POST';
+                if (treeCurrentEditId) {
+                    url = treeBaseURL + '/api/update_tree/' + treeCurrentEditId;
+                    method = 'PUT';
+                }
+                let res = await fetch(url, {
+                    method: method,
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify(payload)
+                }).then(r => r.json());
+                msgBox.innerText = res.msg;
+                if (res.ok) {
+                    setTimeout(() => {
+                        closeModal();
+                        loadTrees();
+                    }, 1000);
+                }
+            } catch (e) {
+                msgBox.innerText = '提交失败：' + e.message;
+                console.error(e);
+            }
+        }
+    </script>
+</body>
+</html>
